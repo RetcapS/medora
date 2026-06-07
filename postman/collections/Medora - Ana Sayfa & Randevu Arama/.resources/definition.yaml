@@ -1,0 +1,12 @@
+$kind: collection
+description: Mobil 2 ekranin backend ucları. base_url, tarih ve doktor_id koleksiyon degiskenleridir (Variables sekmesinden degistirilebilir). Her istekte status 200 testi vardir.
+variables:
+  base_url: http://localhost:3000
+  tarih: 2026-06-09
+  doktor_id: aaaaaaa1-0000-0000-0000-000000000001
+scripts:
+  - type: http:afterResponse
+    code: |-
+      pm.test('Status 200', () => pm.response.to.have.status(200));
+      pm.test('JSON dondu', () => pm.response.to.be.json);
+    language: text/javascript

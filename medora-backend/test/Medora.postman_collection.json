@@ -1,0 +1,95 @@
+{
+  "info": {
+    "name": "Medora - Ana Sayfa & Randevu Arama",
+    "description": "Mobil 2 ekranin backend ucları. base_url, tarih ve doktor_id koleksiyon degiskenleridir (Variables sekmesinden degistirilebilir). Her istekte status 200 testi vardir.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000" },
+    { "key": "tarih", "value": "2026-06-09", "description": "Hafta ici bir gun secin (seed Pzt-Cuma calisir)" },
+    { "key": "doktor_id", "value": "aaaaaaa1-0000-0000-0000-000000000001", "description": "Seed: Gokhan Aydin (Ortodonti)" }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('Status 200', () => pm.response.to.have.status(200));",
+          "pm.test('JSON dondu', () => pm.response.to.be.json);"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "0) Health",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/api/health", "host": ["{{base_url}}"], "path": ["api", "health"] }
+      }
+    },
+    {
+      "name": "1) Sehirler (dropdown)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/api/sehirler", "host": ["{{base_url}}"], "path": ["api", "sehirler"] }
+      }
+    },
+    {
+      "name": "2) Branslar (dropdown)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/api/branslar", "host": ["{{base_url}}"], "path": ["api", "branslar"] }
+      }
+    },
+    {
+      "name": "3) Populer Klinikler (puan + mesafe)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/klinikler/populer?sehir=İstanbul&lat=40.99&lng=29.03&limit=10",
+          "host": ["{{base_url}}"],
+          "path": ["api", "klinikler", "populer"],
+          "query": [
+            { "key": "sehir", "value": "İstanbul" },
+            { "key": "lat", "value": "40.99" },
+            { "key": "lng", "value": "29.03" },
+            { "key": "limit", "value": "10" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4) Randevu Ara (Ekran 2 listesi)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/randevu/ara?sehir=İstanbul&uzmanlik=Ortodonti&tarih={{tarih}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "randevu", "ara"],
+          "query": [
+            { "key": "sehir", "value": "İstanbul" },
+            { "key": "uzmanlik", "value": "Ortodonti", "description": "veya brans_id=<uuid>" },
+            { "key": "tarih", "value": "{{tarih}}" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5) Doktor Bos Saatleri (slotlar)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/randevu/slotlar?doktor_id={{doktor_id}}&tarih={{tarih}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "randevu", "slotlar"],
+          "query": [
+            { "key": "doktor_id", "value": "{{doktor_id}}" },
+            { "key": "tarih", "value": "{{tarih}}" }
+          ]
+        }
+      }
+    }
+  ]
+}

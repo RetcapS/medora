@@ -4,3 +4,8 @@ uploads/
 logs/
 *.log
 .DS_Store
+
+# Dokuman dosyalari (repoya dahil edilmez)
+*.md
+*.pdf
+*.docx

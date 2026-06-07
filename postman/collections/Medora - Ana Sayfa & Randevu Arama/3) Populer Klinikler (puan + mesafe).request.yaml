@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{base_url}}/api/klinikler/populer?sehir=İstanbul&lat=40.99&lng=29.03&limit=10"
+method: GET
+queryParams:
+  sehir: İstanbul
+  lat: "40.99"
+  lng: "29.03"
+  limit: "10"
+order: 4000

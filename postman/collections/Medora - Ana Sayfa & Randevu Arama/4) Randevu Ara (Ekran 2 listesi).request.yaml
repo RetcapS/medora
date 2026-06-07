@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{base_url}}/api/randevu/ara?sehir=İstanbul&uzmanlik=Ortodonti&tarih={{tarih}}"
+method: GET
+queryParams:
+  - key: sehir
+    value: İstanbul
+  - key: uzmanlik
+    value: Ortodonti
+    description: veya brans_id=<uuid>
+  - key: tarih
+    value: "{{tarih}}"
+order: 5000

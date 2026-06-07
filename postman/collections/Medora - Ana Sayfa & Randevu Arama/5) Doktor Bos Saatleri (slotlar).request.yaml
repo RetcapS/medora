@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{base_url}}/api/randevu/slotlar?doktor_id={{doktor_id}}&tarih={{tarih}}"
+method: GET
+queryParams:
+  doktor_id: "{{doktor_id}}"
+  tarih: "{{tarih}}"
+order: 6000

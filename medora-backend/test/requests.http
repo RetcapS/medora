@@ -1,0 +1,24 @@
+### Medora API testleri
+### VS Code "REST Client" eklentisiyle her ### bloğunun üstündeki "Send Request"e tıkla.
+### Veya aşağıdaki curl karşılıklarını terminalde çalıştır.
+
+@host = http://localhost:3000
+
+### 0) Sağlık kontrolü
+GET {{host}}/api/health
+
+### 1) Şehir listesi (Ana Sayfa dropdown)
+GET {{host}}/api/sehirler
+
+### 2) Branş listesi (Ana Sayfa dropdown)
+GET {{host}}/api/branslar
+
+### 3) Popüler klinikler (puana göre) + mesafe (Kadıköy konumu)
+GET {{host}}/api/klinikler/populer?sehir=İstanbul&lat=40.99&lng=29.03&limit=10
+
+### 4) Randevu Ara -> Ekran 2 listesi (Ortodonti, 2 gün sonrası)
+###    brans_id yerine uzmanlik=Ortodonti de kullanılabilir
+GET {{host}}/api/randevu/ara?sehir=İstanbul&uzmanlik=Ortodonti&tarih=2026-06-09
+
+### 5) Seçilen doktorun boş saatleri
+GET {{host}}/api/randevu/slotlar?doktor_id=aaaaaaa1-0000-0000-0000-000000000001&tarih=2026-06-09

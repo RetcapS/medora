@@ -1,0 +1,11 @@
+# Use this workspace to collaborate
+workspace:
+  id: 951f687e-725a-46ce-8736-77bf9f824974
+
+localResources:
+  collections:
+    - ..\medora-backend\test\Medora.postman_collection.json
+
+cloudResources:
+  collections:
+    ..\postman\collections\Medora - Ana Sayfa & Randevu Arama: bfa7114b-f446-4a61-b680-33765824ae06
